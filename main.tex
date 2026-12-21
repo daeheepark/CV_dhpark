@@ -11,6 +11,8 @@
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
 \usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{refcount}
 \usepackage{fontawesome5}
 \usepackage{graphicx}
 \usepackage{titlesec}
@@ -26,10 +28,11 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyfoot{}
-\newcommand{\cvlastupdated}{2026/12/07}
+\newcommand{\cvlastupdated}{2026/12/21}
 \fancypagestyle{cvlastpage}{
-  \fancyfoot[R]{\scriptsize\textcolor{gray}{Last updated: \cvlastupdated}}
+  \fancyfoot[R]{\ifnum\value{page}=\getpagerefnumber{LastPage}\relax\scriptsize\textcolor{gray}{Last updated: \cvlastupdated}\fi}
 }
+\pagestyle{cvlastpage}
 \AtEndDocument{\thispagestyle{cvlastpage}}
 \setlength{\footskip}{14pt}
 \renewcommand{\headrulewidth}{0pt}
@@ -158,6 +161,10 @@ Department of Electrical Engineering and Computer Science &
 %-------------------------------------------
 \section{\texorpdfstring{\faBook\ Publications \hfill \textnormal{\footnotesize * equal contribution, $^\dagger$ corresponding author}}{Publications}}
 \begin{itemize}[leftmargin=0.25cm]
+
+\item \textbf{[c18]} Quantinue: Quantization as Unlearning Operator\\
+Sihyeong Lee*, Hyeonwoo Park*, Bomin Kang, \textbf{Daehee Park}$^\dagger$\\
+\textit{International Conference on Learning Representations} \textbf{(ICLR)}, 2027 (accepted).
 
 \item \textbf{[c17]} Learning Scene-Grounded Interaction Priors for Scene-Aware Human Motion Prediction\\
 Donghyeon Soon*, Jiil Yoon*, Hyeondong Kim, \textbf{Daehee Park}$^\dagger$\\
